@@ -1,4 +1,4 @@
-package com.example.demo1;
+package org.example;
 
 import javafx.geometry.Pos;
 import javafx.scene.Scene;

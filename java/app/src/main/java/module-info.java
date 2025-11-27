@@ -1,4 +1,4 @@
-module com.example.demo1 {
+module org.example {
     requires javafx.controls;
     requires javafx.fxml;
     requires java.desktop;
@@ -7,6 +7,6 @@ module com.example.demo1 {
     requires javafx.graphics;
 
 
-    opens com.example.demo1 to javafx.fxml;
-    exports com.example.demo1;
+    opens org.example to javafx.fxml;
+    exports org.example;
 }

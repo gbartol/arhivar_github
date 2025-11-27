@@ -1,9 +1,7 @@
-package com.example.demo1;
+package org.example;
 
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextInputDialog;
 import javafx.stage.Stage;
 
 public class CreateNewArchiveHandler implements EventHandler<ActionEvent> {

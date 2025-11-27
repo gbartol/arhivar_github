@@ -43,11 +43,20 @@ java {
 
 application {
     // Define the main class for the application.
-    mainClass = 'com.example.demo1.Launcher'
+    mainClass = 'org.example.Launcher'
 }
 
+tasks.named('run') {
+    // Enable native access for JavaFX to avoid warnings
+    jvmArgs = [
+            '--enable-native-access=javafx.graphics',
+            '--add-opens', 'java.base/java.lang=ALL-UNNAMED'
+    ]
+}
+
+
 javafx {
-    version = "21.0.3"  // or the version you're using
+    version = "23.0.1"  // or the version you're using
     modules = [ 'javafx.controls', 'javafx.fxml' ]
 }
 
@@ -55,3 +64,5 @@ tasks.named('test') {
     // Use JUnit Platform for unit tests.
     useJUnitPlatform()
 }
+
+

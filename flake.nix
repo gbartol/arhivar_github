@@ -18,6 +18,24 @@
       system = "x86_64-linux";
 
       pkgs = nixpkgs.legacyPackages.${system};
+
+      # JavaFX native library path
+      javafxLibPath = pkgs.lib.makeLibraryPath [
+        pkgs.xorg.libXxf86vm
+        pkgs.xorg.libX11
+        pkgs.xorg.libXext
+        pkgs.xorg.libXrender
+        pkgs.xorg.libXtst
+        pkgs.xorg.libXi
+        pkgs.glib
+        pkgs.gtk3
+        pkgs.cairo
+        pkgs.pango
+        pkgs.gdk-pixbuf
+        pkgs.atk
+	pkgs.libGL
+	pkgs.libGLU
+      ];
     in
     {
       devShells.${system}.default = pkgs.mkShell {
@@ -75,7 +93,26 @@
 
           # 7Zip C++ library
           sevenZip.packages.${system}.default
+
+ 	  # JavaFX native dependencies
+          pkgs.xorg.libXxf86vm
+          pkgs.xorg.libX11
+          pkgs.xorg.libXext
+          pkgs.xorg.libXrender
+          pkgs.xorg.libXtst
+          pkgs.xorg.libXi
+          pkgs.glib
+          pkgs.gtk3
+          pkgs.cairo
+          pkgs.pango
+          pkgs.gdk-pixbuf
+          pkgs.atk
+	  pkgs.libGL
+	  pkgs.libGLU
         ];
+
+	# Set LD_LIBRARY_PATH for JavaFX native libraries
+        LD_LIBRARY_PATH = javafxLibPath;
 
         shellHook = ''
           # export SEVENZIP_PATH="${sevenZip.packages.${system}.default}"

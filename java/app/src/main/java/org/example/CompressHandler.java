@@ -1,4 +1,4 @@
-package com.example.demo1;
+package org.example;
 
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;

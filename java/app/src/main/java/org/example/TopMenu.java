@@ -1,4 +1,4 @@
-package com.example.demo1;
+package org.example;
 
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuBar;
