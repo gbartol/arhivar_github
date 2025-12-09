@@ -5,6 +5,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.image.Image;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
@@ -47,8 +48,19 @@ public class MainScene extends Application {
     //Scene
         //Initialization
         Scene scene = new Scene(vBox, 500, 300);
+
+        //Apply CSS
+        //Ovo nisam mogao dobit da radi drugacije
+        File f1 = new File("src/main/resources/org/example/primer-light.css");
+        scene.getStylesheets().add("file:///" + f1.getAbsolutePath().replace("\\", "/"));
+
     //Stage
         //Properties
+        //Dodaje ikonu prozora
+        //Ni ovo
+        File f2 = new File("src/main/resources/org/example/window_icon.png");
+        stage.getIcons().add(new Image("file:///" + f2.getAbsolutePath().replace("\\", "/")));
+        //Naziv na vrhu prozora
         stage.setTitle("Arhivar");
         stage.setScene(scene);
         stage.show();

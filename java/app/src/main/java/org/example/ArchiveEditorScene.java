@@ -10,6 +10,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import java.awt.*;
 import java.io.File;
 import java.util.ArrayList;
 
@@ -60,6 +61,10 @@ public class ArchiveEditorScene {
         VBox vBox = new VBox(izbornik, topBorderPane, fileList, bottomBorderPane);
 
         Scene scene = new Scene(vBox, 500, 300);
+
+        //Apply CSS
+        File f = new File("src/main/resources/org/example/primer-dark.css");
+        scene.getStylesheets().add("file:///" + f.getAbsolutePath().replace("\\", "/"));
 
     //Stage
         //Properties
